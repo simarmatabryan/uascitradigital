@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sentuhan Estetika untuk Citra Digital</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #1e1e1e;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+        .card {
+            background: #2a2a2a;
+            padding: 25px;
+            border-radius: 15px;
+            width: 450px;
+            margin: auto;
+            box-shadow: 0 0 20px rgba(255,255,255,0.1);
+        }
+        select, input {
+            padding: 10px;
+            width: 90%;
+            margin-top: 10px;
+            border-radius: 10px;
+        }
+        button {
+            background: #ff6f61;
+            padding: 12px 20px;
+            color: white;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            margin-top: 15px;
+            width: 90%;
+        }
+        button:hover {
+            background: #ff8a80;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Sentuhan Estetika untuk Citra Digital</h1>
+<p>Pilih gambar & filter untuk mempercantik citra.</p>
+
+<div class="card">
+    <form action="/process" method="POST" enctype="multipart/form-data">
+        <input type="file" name="image" required><br>
+
+        <select name="filter" required>
+            <option disabled selected>Pilih Filter</option>
+
+            <!-- FILTER DASAR -->
+            <option value="hefe">HEFE Filter (Warm Instagram)</option>
+            <option value="gray">Grayscale</option>
+            <option value="binary">Binary Threshold</option>
+            <option value="negative">Negative Film</option>
+            <option value="brightness">Brightness +40</option>
+            <option value="contrast">High Contrast</option>
+            <option value="blur">Gaussian Blur</option>
+
+            <!-- SEGMENTASI -->
+            <option value="otsu">Otsu Segmentation</option>
+            <option value="kmeans">KMeans Segmentation</option>
+
+            <!-- RESTORASI -->
+            <option value="denoise">Denoising</option>
+            <option value="sharpen">Sharpening</option>
+
+            <!-- MORFOLOGI -->
+            <option value="dilate">Dilate</option>
+            <option value="erode">Erode</option>
+            <option value="open">Opening</option>
+            <option value="close">Closing</option>
+
+        </select>
+
+        <button type="submit">Proses Gambar</button>
+    </form>
+</div>
+
+</body>
+</html>
